@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>資産編集 - Asset MP</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>
+    <h1><a th:href="@{/dashboard}">Asset MP</a></h1>
+    <nav>
+        <a th:href="@{/dashboard}">ダッシュボード</a>
+        <a th:href="@{/assets}">資産一覧</a>
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+            <button type="submit">ログアウト</button>
+        </form>
+    </nav>
+</header>
+
+<main>
+    <h2>資産編集</h2>
+
+    <p th:if="${duplicateError}" th:text="${duplicateError}" class="error"></p>
+
+    <form th:action="@{/assets/{id}(id=${assetId})}" method="post" th:object="${assetForm}">
+        <div>
+            <label for="amount">金額（円） <span>*</span></label>
+            <input type="number" id="amount" th:field="*{amount}" min="0" step="1">
+            <span th:if="${#fields.hasErrors('amount')}" th:errors="*{amount}" class="error"></span>
+        </div>
+
+        <div>
+            <label for="category">カテゴリ <span>*</span></label>
+            <select id="category" th:field="*{category}">
+                <option value="">-- 選択してください --</option>
+                <option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}"></option>
+            </select>
+            <span th:if="${#fields.hasErrors('category')}" th:errors="*{category}" class="error"></span>
+        </div>
+
+        <div>
+            <label for="recordedMonth">年月 <span>*</span></label>
+            <input type="month" id="recordedMonth" th:field="*{recordedMonth}">
+            <span th:if="${#fields.hasErrors('recordedMonth')}" th:errors="*{recordedMonth}" class="error"></span>
+        </div>
+
+        <div>
+            <button type="submit">更新</button>
+            <a th:href="@{/assets}">キャンセル</a>
+        </div>
+    </form>
+
+    <form th:action="@{/assets/{id}/delete(id=${assetId})}" method="post"
+          onsubmit="return confirm('削除してよろしいですか？')">
+        <button type="submit" class="danger">削除</button>
+    </form>
+</main>
+</body>
+</html>

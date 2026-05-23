@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>資産一覧 - Asset MP</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>
+    <h1><a th:href="@{/dashboard}">Asset MP</a></h1>
+    <nav>
+        <a th:href="@{/dashboard}">ダッシュボード</a>
+        <a th:href="@{/assets}">資産一覧</a>
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+            <button type="submit">ログアウト</button>
+        </form>
+    </nav>
+</header>
+
+<main>
+    <h2>資産一覧</h2>
+    <a th:href="@{/assets/new}">+ 新規登録</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>記録月</th>
+                <th>金額</th>
+                <th>カテゴリ</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:if="${#lists.isEmpty(assets)}">
+                <td colspan="4">資産が登録されていません。</td>
+            </tr>
+            <tr th:each="asset : ${assets}">
+                <td th:text="${#temporals.format(asset.recordedDate, 'yyyy/MM')}">記録月</td>
+                <td th:text="${#numbers.formatDecimal(asset.amount, 1, 'COMMA', 0, 'POINT')} + '円'">金額</td>
+                <td th:text="${asset.category}">カテゴリ</td>
+                <td>
+                    <a th:href="@{/assets/{id}/edit(id=${asset.id})}">編集</a>
+                    <form th:action="@{/assets/{id}/delete(id=${asset.id})}" method="post" style="display:inline;"
+                          onsubmit="return confirm('削除してよろしいですか？')">
+                        <button type="submit">削除</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

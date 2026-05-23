@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.assetmp.mapper.AssetMapper">
+
+    <select id="selectByUserId" resultType="Asset">
+        SELECT id, user_id, amount, category, recorded_date, created_at, updated_at
+        FROM assets
+        WHERE user_id = #{userId}
+        ORDER BY recorded_date DESC, id DESC
+    </select>
+
+    <select id="selectByIdAndUserId" resultType="Asset">
+        SELECT id, user_id, amount, category, recorded_date, created_at, updated_at
+        FROM assets
+        WHERE id = #{id}
+          AND user_id = #{userId}
+    </select>
+
+    <insert id="insert">
+        INSERT INTO assets (user_id, amount, category, recorded_date, created_at, updated_at)
+        VALUES (#{userId}, #{amount}, #{category}, #{recordedDate}, NOW(), NOW())
+        ON DUPLICATE KEY UPDATE
+            amount     = amount + VALUES(amount),
+            updated_at = NOW()
+    </insert>
+
+    <update id="update">
+        UPDATE assets
+        SET amount        = #{amount},
+            category      = #{category},
+            recorded_date = #{recordedDate},
+            updated_at    = NOW()
+        WHERE id      = #{id}
+          AND user_id = #{userId}
+    </update>
+
+    <delete id="deleteByIdAndUserId">
+        DELETE FROM assets
+        WHERE id      = #{id}
+          AND user_id = #{userId}
+    </delete>
+
+    <select id="selectMonthlyPeriodSummaryByPeriod" resultType="PeriodSummary">
+        SELECT CONCAT(YEAR(recorded_date), '-', LPAD(MONTH(recorded_date), 2, '0')) AS label,
+               category,
+               SUM(amount) AS totalAmount
+        FROM assets
+        WHERE user_id = #{userId}
+        <if test="period != null and period.equals('last_year')">
+            AND recorded_date >= DATE_SUB(CURDATE(), INTERVAL 1 YEAR)
+        </if>
+        GROUP BY label, category
+        ORDER BY label, category
+    </select>
+
+    <select id="sumAmountLatestMonth" resultType="java.math.BigDecimal">
+        SELECT COALESCE(SUM(amount), 0)
+        FROM assets
+        WHERE user_id = #{userId}
+          AND YEAR(recorded_date) * 100 + MONTH(recorded_date) = (
+              SELECT YEAR(MAX(recorded_date)) * 100 + MONTH(MAX(recorded_date))
+              FROM assets
+              WHERE user_id = #{userId}
+          )
+    </select>
+
+    <select id="selectLatestRecordedDate" resultType="java.time.LocalDate">
+        SELECT MAX(recorded_date)
+        FROM assets
+        WHERE user_id = #{userId}
+    </select>
+
+    <select id="selectCategoryLatestMonth" resultType="CategorySummary">
+        SELECT category, SUM(amount) AS totalAmount
+        FROM assets
+        WHERE user_id = #{userId}
+          AND YEAR(recorded_date) * 100 + MONTH(recorded_date) = (
+              SELECT YEAR(MAX(recorded_date)) * 100 + MONTH(MAX(recorded_date))
+              FROM assets
+              WHERE user_id = #{userId}
+          )
+        GROUP BY category
+        ORDER BY totalAmount DESC
+    </select>
+
+    <select id="sumAmountByUserIdAndPeriod" resultType="java.math.BigDecimal">
+        SELECT COALESCE(SUM(amount), 0)
+        FROM assets
+        WHERE user_id = #{userId}
+        <if test="period != null and period.equals('last_year')">
+            AND recorded_date >= DATE_SUB(CURDATE(), INTERVAL 1 YEAR)
+        </if>
+    </select>
+
+    <select id="selectCategorySummaryByPeriod" resultType="CategorySummary">
+        SELECT category, SUM(amount) AS totalAmount
+        FROM assets
+        WHERE user_id = #{userId}
+        <if test="period != null and period.equals('last_year')">
+            AND recorded_date >= DATE_SUB(CURDATE(), INTERVAL 1 YEAR)
+        </if>
+        GROUP BY category
+        ORDER BY totalAmount DESC
+    </select>
+
+    <select id="selectMonthlyTotalsByPeriod" resultType="MonthlyTotal">
+        SELECT CONCAT(YEAR(recorded_date), '-', LPAD(MONTH(recorded_date), 2, '0')) AS label,
+               SUM(amount) AS totalAmount
+        FROM assets
+        WHERE user_id = #{userId}
+        <if test="period != null and period.equals('last_year')">
+            AND recorded_date >= DATE_SUB(CURDATE(), INTERVAL 1 YEAR)
+        </if>
+        GROUP BY label
+        ORDER BY label
+    </select>
+
+</mapper>

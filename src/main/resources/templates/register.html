@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>新規登録 - Asset MP</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="auth-body">
+
+<div class="auth-card">
+    <div class="auth-logo">
+        <a th:href="@{/login}">Asset MP</a>
+    </div>
+
+    <h2>新規登録</h2>
+
+    <form th:action="@{/register}" method="post" th:object="${userRegistrationForm}">
+        <div>
+            <label for="username">ユーザー名 <span>*</span></label>
+            <input type="text" id="username" th:field="*{username}"
+                   maxlength="50" autocomplete="username" autofocus>
+            <span th:if="${#fields.hasErrors('username')}" th:errors="*{username}" class="error"></span>
+        </div>
+
+        <div>
+            <label for="password">パスワード <span>*</span></label>
+            <input type="password" id="password" th:field="*{password}"
+                   maxlength="100" autocomplete="new-password">
+            <span th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="error"></span>
+        </div>
+
+        <div>
+            <label for="passwordConfirm">パスワード（確認） <span>*</span></label>
+            <input type="password" id="passwordConfirm" th:field="*{passwordConfirm}"
+                   maxlength="100" autocomplete="new-password">
+            <span th:if="${#fields.hasErrors('passwordConfirm')}" th:errors="*{passwordConfirm}" class="error"></span>
+        </div>
+
+        <div>
+            <button type="submit">登録</button>
+        </div>
+    </form>
+
+    <div class="auth-footer">
+        <a th:href="@{/login}">ログインはこちら</a>
+    </div>
+</div>
+
+</body>
+</html>

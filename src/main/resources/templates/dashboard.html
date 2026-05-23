@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>ダッシュボード - Asset MP</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>
+    <h1><a th:href="@{/dashboard}">Asset MP</a></h1>
+    <nav>
+        <a th:href="@{/dashboard}">ダッシュボード</a>
+        <a th:href="@{/assets}">資産一覧</a>
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+            <button type="submit">ログアウト</button>
+        </form>
+    </nav>
+</header>
+
+<main>
+    <h2>ダッシュボード</h2>
+    <p>ようこそ、<strong sec:authentication="name">ユーザー</strong> さん</p>
+
+    <section class="summary">
+        <div class="total-amount">
+            <span>資産合計
+                <small th:if="${latestMonth != null}"
+                       th:text="'（' + ${#temporals.format(latestMonth, 'yyyy年M月')} + '時点）'"></small>
+            </span>
+            <strong th:if="${latestMonth != null}"
+                    th:text="${#numbers.formatDecimal(totalAmount, 0, 'COMMA', 0, 'POINT')} + ' 円'">0 円</strong>
+            <span th:if="${latestMonth == null}">データなし</span>
+        </div>
+    </section>
+
+    <section class="period-switcher">
+        <a th:href="@{/dashboard(period='all')}"
+           th:classappend="${period == 'all'} ? 'active' : ''">全期間</a>
+        <a th:href="@{/dashboard(period='last_year')}"
+           th:classappend="${period == 'last_year'} ? 'active' : ''">過去一年間</a>
+    </section>
+
+    <section class="charts">
+        <div class="chart-container">
+            <h3>カテゴリ別内訳</h3>
+            <canvas id="categoryChart"></canvas>
+        </div>
+        <div class="chart-container">
+            <h3>月次資産推移</h3>
+            <canvas id="periodChart"></canvas>
+        </div>
+        <div class="chart-container">
+            <h3>期間×カテゴリ別</h3>
+            <canvas id="barChart"></canvas>
+        </div>
+    </section>
+</main>
+
+<!-- Thymeleaf → JS データ受け渡し -->
+<script th:inline="javascript">
+    const categoryData = /*[[${categorySummaries}]]*/ [];
+    const monthlyTotals = /*[[${monthlyTotals}]]*/ [];
+    const periodData = /*[[${periodSummaries}]]*/ [];
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script th:src="@{/js/dashboard.js}"></script>
+</body>
+</html>

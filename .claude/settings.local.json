@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn validate *)",
+      "Bash(mvn compile *)",
+      "Bash(java -version)",
+      "Bash(/usr/libexec/java_home -V)",
+      "Bash(/usr/libexec/java_home -v 21)",
+      "Bash(JAVA_HOME=$\\(/usr/libexec/java_home -v 21\\) mvn test)",
+      "Bash(grep *)",
+      "Bash(JAVA_HOME=$\\(/usr/libexec/java_home -v 21\\) mvn compile test-compile)",
+      "Bash(python3 -c \"import bcrypt; h = bcrypt.hashpw\\(b'password', bcrypt.gensalt\\(10\\)\\); print\\(h.decode\\(\\)\\)\")",
+      "Bash(cat)",
+      "Bash(groovy /tmp/GenHash.groovy)",
+      "Bash(mvn test *)",
+      "Bash(mvn -version)",
+      "Bash(JAVA_HOME=$\\(/usr/libexec/java_home -v 21\\) mvn test -Dtest=SecurityConfigIntegrationTest)",
+      "Bash(mkdir -p /Users/ichinohiroto/git/asset-mp/.steering/20260516-資産表示期間切替)",
+      "Bash(touch /Users/ichinohiroto/git/asset-mp/.steering/20260516-資産表示期間切替/requirements.md /Users/ichinohiroto/git/asset-mp/.steering/20260516-資産表示期間切替/design.md /Users/ichinohiroto/git/asset-mp/.steering/20260516-資産表示期間切替/tasklist.md)",
+      "Bash(xargs ls -la)",
+      "Bash(./mvnw test *)",
+      "Bash(mysql *)",
+      "Read(//usr/local/bin/**)",
+      "Read(//opt/homebrew/bin/**)",
+      "Bash(/opt/homebrew/bin/mysql *)",
+      "Bash(mvn dependency:list -q)",
+      "Bash(mvn dependency:list)",
+      "Bash(mvn dependency:tree)",
+      "Bash(jar tf *)",
+      "Bash(xargs cat -n)"
+    ]
+  }
+}

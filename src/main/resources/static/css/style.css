@@ -1,0 +1,380 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, 'Hiragino Sans', 'Meiryo', sans-serif;
+    font-size: 14px;
+    color: #333;
+    background: #f5f7fa;
+}
+
+/* ===== Header ===== */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #2c3e50;
+    color: #fff;
+    padding: 0 24px;
+    height: 52px;
+}
+
+header h1 a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+header nav a {
+    color: #ecf0f1;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+header nav a:hover {
+    text-decoration: underline;
+}
+
+header nav button {
+    background: transparent;
+    border: 1px solid #ecf0f1;
+    color: #ecf0f1;
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+header nav button:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+/* ===== Main ===== */
+main {
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+main h2 {
+    font-size: 20px;
+    margin-bottom: 16px;
+    color: #2c3e50;
+}
+
+/* ===== Summary ===== */
+.summary {
+    margin-bottom: 20px;
+}
+
+.total-amount {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 12px;
+    background: #fff;
+    border-radius: 8px;
+    padding: 16px 24px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.total-amount span {
+    font-size: 13px;
+    color: #666;
+}
+
+.total-amount strong {
+    font-size: 28px;
+    color: #2c3e50;
+}
+
+/* ===== Period switcher ===== */
+.period-switcher {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.period-switcher a {
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 1px solid #bdc3c7;
+    color: #555;
+    text-decoration: none;
+    font-size: 13px;
+    background: #fff;
+    transition: background 0.15s;
+}
+
+.period-switcher a:hover {
+    background: #eaf0fb;
+}
+
+.period-switcher a.active {
+    background: #2c3e50;
+    color: #fff;
+    border-color: #2c3e50;
+}
+
+/* ===== Charts ===== */
+.charts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+.chart-container {
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.chart-container h3 {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 12px;
+}
+
+/* ===== Forms ===== */
+form div {
+    margin-bottom: 14px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 4px;
+    color: #555;
+}
+
+label span {
+    color: #e74c3c;
+    margin-left: 2px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="password"],
+select {
+    width: 100%;
+    max-width: 400px;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #2c3e50;
+}
+
+/* ===== Buttons ===== */
+button[type="submit"] {
+    padding: 8px 20px;
+    background: #2c3e50;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button[type="submit"]:hover {
+    background: #3d5166;
+}
+
+button.danger {
+    background: #e74c3c;
+}
+
+button.danger:hover {
+    background: #c0392b;
+}
+
+/* ===== Error messages ===== */
+.error {
+    color: #e74c3c;
+    font-size: 12px;
+    display: block;
+    margin-top: 4px;
+}
+
+/* ===== Links ===== */
+a {
+    color: #2c3e50;
+}
+
+/* ===== Table ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+th, td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+th {
+    background: #f0f3f6;
+    color: #555;
+    font-weight: 600;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* ===== Error pages ===== */
+.error-page {
+    text-align: center;
+    margin-top: 80px;
+}
+
+.error-page h2 {
+    font-size: 48px;
+    color: #bdc3c7;
+}
+
+.error-page p {
+    color: #666;
+    margin: 16px 0;
+}
+
+/* ===== Auth pages (login / register) ===== */
+body.auth-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: #f5f7fa;
+}
+
+.auth-card {
+    background: #fff;
+    width: 100%;
+    max-width: 400px;
+    padding: 40px 36px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.10);
+}
+
+.auth-logo {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.auth-logo a {
+    font-size: 22px;
+    font-weight: bold;
+    color: #2c3e50;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+}
+
+.auth-card h2 {
+    font-size: 18px;
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.flash-message {
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.flash-message.error {
+    background: #fdecea;
+    color: #c0392b;
+    border: 1px solid #f5c6c2;
+}
+
+.flash-message.success {
+    background: #eafaf1;
+    color: #1e8449;
+    border: 1px solid #a9dfbf;
+}
+
+.flash-message.info {
+    background: #eaf4fb;
+    color: #1a5276;
+    border: 1px solid #aed6f1;
+}
+
+.auth-card form div {
+    margin-bottom: 16px;
+}
+
+.auth-card label {
+    display: block;
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.auth-card label span {
+    color: #e74c3c;
+    margin-left: 2px;
+}
+
+.auth-card input[type="text"],
+.auth-card input[type="password"] {
+    width: 100%;
+    max-width: none;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.15s;
+}
+
+.auth-card input:focus {
+    outline: none;
+    border-color: #2c3e50;
+}
+
+.auth-card button[type="submit"] {
+    width: 100%;
+    padding: 11px;
+    font-size: 15px;
+    border-radius: 6px;
+    margin-top: 8px;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 13px;
+    color: #666;
+}
+
+.auth-footer a {
+    color: #2c3e50;
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}

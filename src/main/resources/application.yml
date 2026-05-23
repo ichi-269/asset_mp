@@ -1,0 +1,34 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/asset_mp?useSSL=false&serverTimezone=Asia/Tokyo&characterEncoding=UTF-8}
+    username: ${DB_USER:root}
+    password: ${DB_PASS:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 30000
+      idle-timeout: 600000
+      connection-test-query: SELECT 1
+
+  thymeleaf:
+    cache: false
+    encoding: UTF-8
+
+  messages:
+    basename: messages
+    encoding: UTF-8
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.example.assetmp.entity,com.example.assetmp.dto
+  configuration:
+    map-underscore-to-camel-case: true
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.example.assetmp: DEBUG
+    org.springframework.security: INFO
+    org.mybatis: DEBUG
